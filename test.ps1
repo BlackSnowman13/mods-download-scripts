@@ -31,7 +31,8 @@ try {
   Assert-Eq ($p.Urls -join ' ') 'https://example.com/custom.jar' 'parsed custom urls'
   Assert-Eq ($p.Invalid -join ' ') 'bad slug!' 'parsed invalid entries'
 
-  $script:ModsDir = Join-Path $tmp 'mods'
+  $script:McDir = $tmp
+  $script:ModsDir = Join-Path $tmp 'custom-mods'
   $stage = Join-Path $tmp 'stage'
   New-Item -ItemType Directory -Path $script:ModsDir, $stage -Force | Out-Null
   New-Item -ItemType File -Path (Join-Path $script:ModsDir 'old-mod.jar'), (Join-Path $stage 'new-mod.jar') | Out-Null

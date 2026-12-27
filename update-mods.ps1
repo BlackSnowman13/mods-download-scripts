@@ -4,7 +4,8 @@ $ProgressPreference = 'SilentlyContinue'
 
 $script:Api = 'https://api.modrinth.com/v2'
 $script:Headers = @{ 'User-Agent' = 'fabric-mod-updater/1.0 (powershell)' }
-$script:ModsDir = Join-Path $env:APPDATA '.minecraft\mods'
+$script:McDir = Join-Path $env:APPDATA '.minecraft'
+$script:ModsDir = Join-Path $script:McDir 'mods'
 
 function Invoke-ApiGet([string]$Url) {
   Invoke-RestMethod -Uri $Url -Headers $script:Headers -Method Get
@@ -103,7 +104,7 @@ function Pick-McVersion {
 function Confirm-Install {
   $existing = @(Get-ChildItem -LiteralPath $script:ModsDir -Filter '*.jar' -File -ErrorAction SilentlyContinue)
   if ($existing.Count -gt 0) {
-    Write-Host '  1) Confirm and download (back up existing mods)'
+    Write-Host "  1) Confirm and download (back up existing mods to $script:McDir)"
     Write-Host '  2) Confirm and download (delete existing mods, no backup)'
     Write-Host '  0) Cancel'
     switch (Read-Host 'Choice') {
@@ -134,10 +135,10 @@ function Install-StagedMods([string]$StageDir, [bool]$DoBackup = $true) {
   if ($oldJars.Count -gt 0) {
     if ($DoBackup) {
       $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-      $backupDir = "$($script:ModsDir.TrimEnd('\','/'))-backup-$stamp"
+      $backupDir = Join-Path $script:McDir "mods-backup-$stamp"
       New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
       foreach ($jar in $oldJars) { Move-Item -LiteralPath $jar.FullName -Destination $backupDir }
-      Write-Host "Backed up $($oldJars.Count) old mod(s) to: $backupDir"
+      Write-Host "Backup created in: $backupDir ($($oldJars.Count) old mod(s))"
     } else {
       foreach ($jar in $oldJars) { Remove-Item -LiteralPath $jar.FullName -Force }
       Write-Host "Removed $($oldJars.Count) old mod(s) without backup."

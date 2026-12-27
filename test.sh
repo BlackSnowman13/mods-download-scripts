@@ -31,8 +31,9 @@ assert_eq "${slugs[*]}" "sodium fabric-api" "parsed slugs"
 assert_eq "${urls[*]}" "https://example.com/custom.jar" "parsed custom urls"
 assert_eq "${invalid[*]}" "bad slug!" "parsed invalid entries"
 
-# 3. backup_and_install backs up existing jars before installing new ones
-MODS_DIR="$TMP_TEST/mods"
+# 3. backup_and_install backs up existing jars into MC_DIR before installing new ones
+MC_DIR="$TMP_TEST"
+MODS_DIR="$TMP_TEST/custom-mods"
 STAGE_DIR="$TMP_TEST/stage"
 mkdir -p "$MODS_DIR" "$STAGE_DIR"
 touch "$MODS_DIR/old-mod.jar" "$STAGE_DIR/new-mod.jar"

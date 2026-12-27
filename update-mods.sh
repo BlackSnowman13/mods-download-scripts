@@ -3,7 +3,8 @@ set -euo pipefail
 
 API="https://api.modrinth.com/v2"
 UA="fabric-mod-updater/1.0 (curl-bash)"
-MODS_DIR="$HOME/.minecraft/mods"
+MC_DIR="$HOME/.minecraft"
+MODS_DIR="$MC_DIR/mods"
 TMP_DIR=""
 
 cleanup() { [[ -n "$TMP_DIR" && -d "$TMP_DIR" ]] && rm -rf "$TMP_DIR"; }
@@ -123,10 +124,10 @@ backup_and_install() {
 
   if ((${#old_jars[@]} > 0)); then
     if [[ "$do_backup" == "1" ]]; then
-      local backup_dir="${MODS_DIR%/}-backup-$(date +%Y%m%d-%H%M%S)"
+      local backup_dir="$MC_DIR/mods-backup-$(date +%Y%m%d-%H%M%S)"
       mkdir -p "$backup_dir"
       mv -- "${old_jars[@]}" "$backup_dir/"
-      echo "Backed up ${#old_jars[@]} old mod(s) to: $backup_dir"
+      echo "Backup created in: $backup_dir (${#old_jars[@]} old mod(s))"
     else
       rm -f -- "${old_jars[@]}"
       echo "Removed ${#old_jars[@]} old mod(s) without backup."
@@ -142,7 +143,7 @@ confirm_install() {
   local -a existing=("$MODS_DIR"/*.jar)
   shopt -u nullglob
   if ((${#existing[@]} > 0)); then
-    echo "  1) Confirm and download (back up existing mods)" >/dev/tty
+    echo "  1) Confirm and download (back up existing mods to $MC_DIR)" >/dev/tty
     echo "  2) Confirm and download (delete existing mods, no backup)" >/dev/tty
     echo "  0) Cancel" >/dev/tty
     case "$(ask "Choice: ")" in
