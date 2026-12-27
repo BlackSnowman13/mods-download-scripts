@@ -1,0 +1,9 @@
+# Downloaded mods and backups
+*.jar
+mods-backup-*/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
